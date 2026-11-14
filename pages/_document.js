@@ -23,7 +23,7 @@ const structuredData = {
       telephone: site.phone,
       image: `${site.url}/og-image.png`,
       logo: `${site.url}/logo.png`,
-      priceRange: "$500–$5,000",
+      priceRange: "$515–$5,150",
       currenciesAccepted: "USD",
       paymentAccepted: "Credit card, Debit card",
       founder: { "@type": "Person", name: site.founder },

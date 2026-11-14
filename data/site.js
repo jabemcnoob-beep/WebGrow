@@ -275,11 +275,13 @@ export const pricing = {
       { label: "Balance", when: "Due at launch", desc: "Invoiced by email once you've approved the finished site — then it goes live." },
     ],
   },
+  // Prices include Stripe's card processing fee (2.9% + 30¢), so each plan
+  // nets its round number: $515 → ~$500, $1,030 → ~$1,000, $5,150 → ~$5,000.
   tiers: [
     {
       id: "custom-website",
       name: "Custom Website",
-      price: "$500",
+      price: "$515",
       tagline: "A high-quality, lightning-fast custom website — designed and built personally for your business, all in one.",
       paymentLink: "https://buy.stripe.com/fZu8wQ7Bh33d94udYQ0oM00",
       depositLink: "https://buy.stripe.com/aFaeVebRx9rB2G68Ew0oM03",
@@ -296,7 +298,7 @@ export const pricing = {
     {
       id: "website-seo-launch",
       name: "Website + SEO & Launch",
-      price: "$1,000",
+      price: "$1,030",
       tagline: "Everything in the Custom Website, plus full SEO and a hands-on launch so customers actually find you on Google.",
       paymentLink: "https://buy.stripe.com/fZu9AU08P33d5Si3kc0oM01",
       depositLink: "https://buy.stripe.com/4gM14o4p51Z9dkK7As0oM04",
@@ -313,7 +315,7 @@ export const pricing = {
     {
       id: "custom-build",
       name: "Custom Build",
-      price: "$5,000",
+      price: "$5,150",
       tagline: "For ambitious projects — e-commerce, booking systems, or something bigger, built around your exact goals.",
       paymentLink: "https://buy.stripe.com/9B66oIf3J7jt6Wmg6Y0oM02",
       depositLink: "https://buy.stripe.com/bJe6oI7Bh6fp3Kag6Y0oM05",
@@ -332,7 +334,8 @@ export const pricing = {
     { q: "Can I get a business invoice?", a: "Yes — every invoice is billed to your business name and itemized as website design & development services, with a Stripe receipt for each payment. That's the paperwork your accountant will want if you're writing it off as a business expense." },
     { q: "How long does a build take?", a: "Most websites ship within a 60-day turnaround, and often much faster depending on scope. You'll get a clear timeline before we start." },
     { q: "Do you handle my domain?", a: "I transfer (connect) your domain to your new website as part of the launch. You need to own the domain — if you don't have one yet, buy it from any domain provider first. I can't fix problems with the domain or the domain account itself (lost logins, billing, renewals); your domain provider handles those." },
-    { q: "Is the maintenance plan required?", a: "No — it's optional. If you'd like me to keep the site updated after launch, it's $15 a month or $100 a year. Both are exactly the same plan; paying yearly just saves you $80. You can cancel anytime." },
+    { q: "Is the maintenance plan required?", a: "No — it's optional. If you'd like me to keep the site updated after launch, it's $15.50 a month or $103 a year. Both are exactly the same plan; paying yearly just saves you $83. You can cancel anytime." },
+    { q: "Are there extra fees at checkout?", a: "No. The price you see is the price you pay — card processing is already included, and nothing is added at checkout." },
     { q: "Do I own the site?", a: "Completely. We hand over a clean, fast site and deploy it to your own hosting. No platform lock-in, no monthly ransom." },
     { q: "What's the difference between the plans?", a: "Custom Website is the core build. Website + SEO & Launch adds full search optimization and a hands-on launch. Custom / Let's Talk is for e-commerce, booking, or anything more ambitious." },
     { q: "Can you take payments or bookings for me?", a: "Yes — we wire Stripe checkout, subscriptions, or booking directly into your site so you can start earning from day one." },
@@ -358,8 +361,8 @@ export const maintenance = {
   ],
   finePrint: "Bigger additions (new pages or features) are quoted separately. Domain renewals and domain-account issues stay with your domain provider.",
   plans: [
-    { id: "maintenance-monthly", name: "Monthly", price: "$15", per: "month", note: "Pay as you go · cancel anytime", link: "" },
-    { id: "maintenance-yearly", name: "Yearly", price: "$100", per: "year", note: "Same plan · save $80 a year", badge: "Save $80", featured: true, link: "" },
+    { id: "maintenance-monthly", name: "Monthly", price: "$15.50", per: "month", note: "Pay as you go · cancel anytime", link: "" },
+    { id: "maintenance-yearly", name: "Yearly", price: "$103", per: "year", note: "Same plan · save $83 a year", badge: "Save $83", featured: true, link: "" },
   ],
 };
 
@@ -409,8 +412,8 @@ export const seo = {
     image: "/og-reviews.png",
   },
   "/pricing": {
-    title: "Web Design Pricing | Custom Sites from $500 — WebGrow",
-    description: "Transparent web design pricing for Arizona businesses: custom sites from $500, SEO & launch packages and custom builds. Pay 50% to start, 50% at launch.",
+    title: "Web Design Pricing | Custom Sites from $515 — WebGrow",
+    description: "Transparent web design pricing for Arizona businesses: custom sites from $515, SEO & launch packages and custom builds. Pay 50% to start, 50% at launch.",
     image: "/og-pricing.png",
   },
   "/contact": {
@@ -428,7 +431,7 @@ export const seo = {
 export const nextSteps = {
   "custom-website": {
     plan: "Custom Website",
-    price: "$500",
+    price: "$515",
     heading: "What happens next.",
     intro: "Thanks for choosing your Custom Website! To build something that truly represents your business, here's everything I'll need from you to get started.",
     sectionTitle: "What to send me",
@@ -442,7 +445,7 @@ export const nextSteps = {
   },
   "website-seo-launch": {
     plan: "Website + SEO & Launch",
-    price: "$1,000",
+    price: "$1,030",
     heading: "What happens next.",
     intro: "Thank you for choosing the Website + SEO & Launch plan! Along with everything for your custom website, I'll handle getting you found online and fully launched. Here's what I'll need.",
     sectionTitle: "What to send me",
