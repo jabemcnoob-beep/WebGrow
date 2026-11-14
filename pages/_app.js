@@ -54,12 +54,14 @@ export default function App({ Component, pageProps }) {
   }, []);
 
   return (
-    <Layout>
-      <Head>
-        <style key="font-vars" dangerouslySetInnerHTML={{ __html: fontVars }} />
-      </Head>
-      <Component {...pageProps} />
+    <>
+      <Layout>
+        <Head>
+          <style key="font-vars" dangerouslySetInnerHTML={{ __html: fontVars }} />
+        </Head>
+        <Component {...pageProps} />
+      </Layout>
       <div className={`route-wipe ${wipe === "idle" ? "" : wipe}`} aria-hidden />
-    </Layout>
+    </>
   );
 }

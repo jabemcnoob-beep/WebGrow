@@ -1,6 +1,6 @@
 import { useEffect, useRef } from "react";
 import Link from "next/link";
-import { subscribe, docTop, prefersReducedMotion } from "@/lib/scroll";
+import { subscribe, prefersReducedMotion } from "@/lib/scroll";
 
 const WORD = "Let’s grow";
 
@@ -21,8 +21,14 @@ export default function FooterShout() {
     const set = (i, v) => { if (last[i] !== v) { last[i] = v; letters[i].style.transform = v; } };
     return subscribe({
       measure: () => {
-        top = docTop(el);
-        maxY = document.documentElement.scrollHeight - window.innerHeight;
+        // the wordmark's resting place in the document. Worked out from the end
+        // of the page rather than its current position, because in "reveal"
+        // mode the footer is pinned to the screen until the very bottom.
+        const footer = el.closest("footer") || el;
+        const inFooter = el.getBoundingClientRect().top - footer.getBoundingClientRect().top;
+        const docH = document.documentElement.scrollHeight;
+        top = docH - footer.offsetHeight + inFooter;
+        maxY = docH - window.innerHeight;
         last.fill("");
       },
       update: (y, vh) => {

@@ -2,9 +2,11 @@ import Reveal from "./Reveal";
 
 // A single testimonial card. If `review.url` is set, the client name/role
 // links out to their live site with a small ↗.
-export default function ReviewCard({ review: r, delay = 0 }) {
+// `plain` skips the fade-in, for parents that animate the card themselves.
+export default function ReviewCard({ review: r, delay = 0, plain = false }) {
+  const Wrap = plain ? "div" : Reveal;
   return (
-    <Reveal className="card review-card" delay={delay}>
+    <Wrap className="card review-card" {...(plain ? {} : { delay })}>
       <div className="stars">{"★".repeat(r.stars)}</div>
       <blockquote>“{r.quote}”</blockquote>
       <div className="who">
@@ -22,6 +24,6 @@ export default function ReviewCard({ review: r, delay = 0 }) {
           </div>
         </div>
       </div>
-    </Reveal>
+    </Wrap>
   );
 }

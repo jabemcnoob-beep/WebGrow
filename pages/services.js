@@ -5,6 +5,9 @@ import CtaBand from "@/components/CtaBand";
 import { Arrow, Check } from "@/components/Icon";
 import { site, services } from "@/data/site";
 import PageBanner from "@/components/PageBanner";
+import ScrollGrid from "@/components/ScrollGrid";
+import ScrollLine from "@/components/ScrollLine";
+import SplitWords from "@/components/SplitWords";
 
 export default function Services() {
   return (
@@ -29,15 +32,15 @@ export default function Services() {
       {/* ---------------- WHAT WE DELIVER ---------------- */}
       <section style={{ paddingTop: 0 }}>
         <div className="container">
-          <div className="grid grid-3">
-            {services.map((s, i) => (
-              <Reveal key={s.title} className="card card-glow feature" delay={i * 50}>
+          <ScrollGrid className="grid grid-3">
+            {services.map((s) => (
+              <div key={s.title} className="card card-glow feature">
                 <div className="ic">{s.icon}</div>
                 <h3>{s.title}</h3>
                 <p>{s.desc}</p>
-              </Reveal>
+              </div>
             ))}
-          </div>
+          </ScrollGrid>
         </div>
       </section>
 
@@ -46,13 +49,14 @@ export default function Services() {
         <div className="container">
           <div className="section-head">
             <span className="eyebrow">The WebGrow Method</span>
-            <h2>How we make it <span className="gradient-text">happen</span>.</h2>
+            <SplitWords parts={["How we make it", { accent: "happen." }]} />
             <p className="lead">No mystery, no jargon. Here's exactly how WebGrow turns each promise into a website that works for your business.</p>
           </div>
 
-          <div className="grid" style={{ gap: 22 }}>
+          <ScrollLine as="div" className="method-line">
             {services.map((s, i) => (
-              <Reveal key={s.title} className="card" delay={i * 40}>
+              <div key={s.title} className="method-item">
+              <div className="card method-card">
                 <div style={{ display: "flex", alignItems: "center", gap: 14, marginBottom: 10 }}>
                   <div className="ic" style={{ margin: 0 }}>{s.icon}</div>
                   <div>
@@ -68,9 +72,10 @@ export default function Services() {
                     </li>
                   ))}
                 </ul>
-              </Reveal>
+              </div>
+              </div>
             ))}
-          </div>
+          </ScrollLine>
 
           <div className="center mt-2">
             <Link href="/pricing" className="btn btn-primary">See pricing <Arrow /></Link>

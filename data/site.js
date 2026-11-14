@@ -94,7 +94,7 @@ export const services = [
     steps: [
       "We start with strategy and planning so we're building toward real business goals, not just a pretty page.",
       "Design and development happen under one roof, so nothing gets lost in translation between teams.",
-      "We handle launch, domain setup, and the technical details — then stay available for support after you go live.",
+      "We handle launch, transferring your domain to the new site, and the technical details — then stay available for support after you go live.",
     ],
   },
   {
@@ -155,7 +155,7 @@ export const timeline = [
   { yr: "Discover", title: "Strategy & goals", desc: "We learn your business, your customers, and what 'success' actually means in numbers." },
   { yr: "Design", title: "Bespoke visuals", desc: "Conversion-focused, custom design with your brand identity baked in from the start." },
   { yr: "Build", title: "Hand-coded", desc: "Lean, fast, accessible code — no bloat, deployed to Cloudflare's edge." },
-  { yr: "Grow", title: "Launch & optimize", desc: "Domain setup, SEO, analytics, and ongoing care so the site keeps converting." },
+  { yr: "Grow", title: "Launch & optimize", desc: "Domain transfer, SEO, analytics, and ongoing care so the site keeps converting." },
 ];
 
 export const work = [
@@ -243,12 +243,23 @@ export const pricing = {
   // ---- "Please read before purchasing" — collapsible pre-purchase note ----
   hosting: {
     title: "Please read before purchasing",
-    text: "Every WebGrow site is built and hosted on Cloudflare — fast, secure, and reliable. A couple of quick things before we begin:",
-    points: [
-      "You'll purchase your preferred domain name — I'll help you choose the right one.",
-      "You add me as a member on your Cloudflare account so I can handle the setup and do most of the technical work for you.",
+    text: "Every WebGrow site is built and hosted on Cloudflare — fast, secure, and reliable. Here is exactly what your purchase covers, and what it does not:",
+    // what Remington handles
+    does: [
+      "Designing and building your website.",
+      "Transferring (connecting) your domain to the new site, so it goes live at your address.",
     ],
-    closing: "I'll walk you through both — it only takes a few minutes, and there are never any surprises.",
+    // what stays with the customer and their domain provider
+    doesnt: [
+      "Buying a domain. If you don't have one yet, you'll need to purchase it from a domain provider (GoDaddy, Namecheap, Cloudflare…) before launch.",
+      "Fixing problems with your domain or domain account — lost logins, billing, renewals, or disputes. Your domain provider handles those, not me.",
+    ],
+    points: [
+      "You add me as a member on your Cloudflare account so I can handle the setup and do the technical work for you.",
+    ],
+    closing: "Short version: I build the website and move your domain onto it. The domain itself is yours to own and manage.",
+    // one-line reminder shown right under every buy button
+    reminder: "Covers your website and transferring your domain to it. Buying a domain or fixing domain problems is not included.",
   },
   // ---- 50 / 50 payment terms (shown as an invoice on every plan) ----
   // Each tier's `depositLink` is a Stripe Payment Link for exactly half the
@@ -295,7 +306,7 @@ export const pricing = {
       features: [
         { label: "Everything in Custom Website", on: true },
         { label: "Full on-page & local SEO", on: true },
-        { label: "Hands-on launch & domain setup", on: true },
+        { label: "Hands-on launch & domain transfer", on: true },
         { label: "Performance & speed tuning", on: true },
       ],
     },
@@ -320,6 +331,8 @@ export const pricing = {
     { q: "How does payment work?", a: "Half up front, half at launch. A 50% deposit reserves your spot and starts the build. Once you've reviewed and approved your finished site, I email you a Stripe invoice for the remaining 50% — pay it, and your site goes live. Prefer to pay in full up front? That's an option on every plan too." },
     { q: "Can I get a business invoice?", a: "Yes — every invoice is billed to your business name and itemized as website design & development services, with a Stripe receipt for each payment. That's the paperwork your accountant will want if you're writing it off as a business expense." },
     { q: "How long does a build take?", a: "Most websites ship within a 60-day turnaround, and often much faster depending on scope. You'll get a clear timeline before we start." },
+    { q: "Do you handle my domain?", a: "I transfer (connect) your domain to your new website as part of the launch. You need to own the domain — if you don't have one yet, buy it from any domain provider first. I can't fix problems with the domain or the domain account itself (lost logins, billing, renewals); your domain provider handles those." },
+    { q: "Is the maintenance plan required?", a: "No — it's optional. If you'd like me to keep the site updated after launch, it's $15 a month or $100 a year. Both are exactly the same plan; paying yearly just saves you $80. You can cancel anytime." },
     { q: "Do I own the site?", a: "Completely. We hand over a clean, fast site and deploy it to your own hosting. No platform lock-in, no monthly ransom." },
     { q: "What's the difference between the plans?", a: "Custom Website is the core build. Website + SEO & Launch adds full search optimization and a hands-on launch. Custom / Let's Talk is for e-commerce, booking, or anything more ambitious." },
     { q: "Can you take payments or bookings for me?", a: "Yes — we wire Stripe checkout, subscriptions, or booking directly into your site so you can start earning from day one." },
@@ -328,6 +341,27 @@ export const pricing = {
 };
 
 export const faqsHome = pricing.faqs.slice(0, 4);
+
+// ------------------------------------------------------------
+// Optional maintenance after launch — one plan, two ways to pay.
+// `link` is a Stripe subscription Payment Link; while it is "" the button
+// goes to the contact page with the plan pre-filled.
+// ------------------------------------------------------------
+export const maintenance = {
+  eyebrow: "After launch · optional",
+  heading: ["Keep your site", { accent: "fresh." }],
+  sub: "One maintenance plan, two ways to pay. Both include exactly the same things — paying yearly just costs less.",
+  features: [
+    "Content updates on request — text, photos, prices, hours",
+    "Regular check-ups so the site stays fast and working",
+    "Priority support by text or email",
+  ],
+  finePrint: "Bigger additions (new pages or features) are quoted separately. Domain renewals and domain-account issues stay with your domain provider.",
+  plans: [
+    { id: "maintenance-monthly", name: "Monthly", price: "$15", per: "month", note: "Pay as you go · cancel anytime", link: "" },
+    { id: "maintenance-yearly", name: "Yearly", price: "$100", per: "year", note: "Same plan · save $80 a year", badge: "Save $80", featured: true, link: "" },
+  ],
+};
 
 // ------------------------------------------------------------
 // SEO — per-page titles + meta descriptions (local, Verde Valley AZ focus).
@@ -414,7 +448,7 @@ export const nextSteps = {
     sectionTitle: "What to send me",
     steps: [
       { title: "Everything from the Custom Website plan", desc: "Your business info, photos, portfolio, contact details, and any branding — all the essentials to build your site." },
-      { title: "Your domain details", desc: "If you already own a domain, send me your registrar login or invite me as a collaborator so I can connect it. Don't have one yet? Tell me your preferred name and I'll guide you through getting it." },
+      { title: "Your domain details", desc: "Send me access to the domain you own (your registrar login, or invite me as a collaborator) so I can transfer it to your new site. You'll need to have the domain already — buying one, and any problems with the domain account itself, are handled by you and your domain provider." },
       { title: "Your target keywords & area", desc: "What words would customers type into Google to find you, and which towns or regions do you serve? This shapes your SEO so the right people find you." },
       { title: "Your social & analytics goals", desc: "Let me know which social platforms matter most and whether you'd like Google Analytics connected so we can track visitors and engagement." },
       { title: "Your preferred social preview", desc: "I'll set up your meta title, description, and a custom social media link preview — just confirm the wording and image you'd like shown when your site is shared." },

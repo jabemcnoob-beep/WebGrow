@@ -46,7 +46,7 @@ export default function Preloader() {
   if (play !== true || gone) return null;
 
   return (
-    <div className={`preloader ${done ? "is-done" : ""}`} aria-hidden>
+    <div className={`preloader theme-dark ${done ? "is-done" : ""}`} aria-hidden>
       <div className="word">
         {WORD.split("").map((ch, i) => (
           <span key={i} className={i >= 3 ? "pink" : ""} style={{ "--i": i }}>{ch}</span>

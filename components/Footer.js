@@ -1,6 +1,7 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { site, nav } from "@/data/site";
+import { subscribe, prefersReducedMotion } from "@/lib/scroll";
 import FooterShout from "./FooterShout";
 
 export default function Footer() {
@@ -8,8 +9,23 @@ export default function Footer() {
   // same constant, then correct to the visitor's year after mount.
   const [year, setYear] = useState(2026);
   useEffect(() => { setYear(new Date().getFullYear()); }, []);
+
+  // "Reveal" mode: the footer stays pinned to the bottom of the screen and the
+  // page lifts off it like a sheet (CSS, see .footer-reveal). Only when the
+  // whole footer fits on screen — a taller one could never be fully seen.
+  const ref = useRef(null);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || prefersReducedMotion()) return;
+    const root = document.documentElement;
+    const unsub = subscribe({
+      measure: () => root.classList.toggle("footer-reveal", el.offsetHeight <= window.innerHeight * 0.92),
+    });
+    return () => { unsub(); root.classList.remove("footer-reveal"); };
+  }, []);
+
   return (
-    <footer className="footer">
+    <footer className="footer" ref={ref}>
       <FooterShout />
       <div className="container">
         <div className="footer-grid">

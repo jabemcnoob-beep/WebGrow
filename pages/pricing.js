@@ -2,8 +2,11 @@ import Link from "next/link";
 import Seo from "@/components/Seo";
 import Reveal from "@/components/Reveal";
 import CtaBand from "@/components/CtaBand";
+import ScrollGrid from "@/components/ScrollGrid";
+import ScrollLine from "@/components/ScrollLine";
+import SplitWords from "@/components/SplitWords";
 import { Check, Arrow } from "@/components/Icon";
-import { site, pricing } from "@/data/site";
+import { site, pricing, maintenance } from "@/data/site";
 
 const toNumber = (price) => Number(String(price).replace(/[^0-9.]/g, ""));
 const money = (n) =>
@@ -13,6 +16,11 @@ const money = (n) =>
 // otherwise to the contact page, where Remington emails a deposit invoice.
 const depositHref = (tier) =>
   tier.depositLink || `/contact?plan=${encodeURIComponent(tier.name)}&deposit=1`;
+
+// Maintenance goes to its Stripe subscription link when one exists; otherwise
+// to the contact page with the plan pre-filled.
+const maintenanceHref = (plan) =>
+  plan.link || `/contact?plan=${encodeURIComponent(`Maintenance — ${plan.name} (${plan.price}/${plan.per})`)}`;
 
 function Invoice({ tier }) {
   const total = toNumber(tier.price);
@@ -78,7 +86,7 @@ export default function Pricing() {
 
       <section style={{ paddingTop: 0 }}>
         <div className="container">
-          {/* Please read before purchasing — collapsible */}
+          {/* Please read before purchasing — what is and isn't included */}
           <Reveal>
             <details className="readme-collapse" open>
               <summary>
@@ -87,6 +95,24 @@ export default function Pricing() {
               </summary>
               <div className="readme-body">
                 <p className="nb-text">{pricing.hosting.text}</p>
+                <div className="scope">
+                  <div className="scope-col">
+                    <h3>What I handle</h3>
+                    <ul>
+                      {pricing.hosting.does.map((p) => (
+                        <li key={p}><Check /> {p}</li>
+                      ))}
+                    </ul>
+                  </div>
+                  <div className="scope-col scope-col--no">
+                    <h3>What I don&rsquo;t handle</h3>
+                    <ul>
+                      {pricing.hosting.doesnt.map((p) => (
+                        <li key={p}><span className="scope-x" aria-hidden="true">✕</span> {p}</li>
+                      ))}
+                    </ul>
+                  </div>
+                </div>
                 <ul className="readme-points">
                   {pricing.hosting.points.map((p) => (
                     <li key={p}><Check /> {p}</li>
@@ -97,9 +123,9 @@ export default function Pricing() {
             </details>
           </Reveal>
 
-          <div className="pricing-grid">
-            {pricing.tiers.map((tier, i) => (
-              <Reveal key={tier.id} className={`price-card ${tier.featured ? "featured" : ""}`} delay={i * 70}>
+          <ScrollGrid className="pricing-grid">
+            {pricing.tiers.map((tier) => (
+              <div key={tier.id} className={`price-card ${tier.featured ? "featured" : ""}`}>
                 {tier.badge && <span className="badge">{tier.badge}</span>}
                 <span className="tier">{tier.name}</span>
                 <span className="split-tag">Pay 50% now · 50% at launch</span>
@@ -123,6 +149,7 @@ export default function Pricing() {
                     Prefer to pay in full? Pay {tier.price} now →
                   </a>
                 )}
+                <p className="buy-note">{pricing.hosting.reminder}</p>
 
                 <ul>
                   {tier.features.map((f) => (
@@ -131,9 +158,9 @@ export default function Pricing() {
                     </li>
                   ))}
                 </ul>
-              </Reveal>
+              </div>
             ))}
-          </div>
+          </ScrollGrid>
 
           {/* ---------------- 50 / 50 TERMS ---------------- */}
           <Reveal className="terms">
@@ -142,7 +169,7 @@ export default function Pricing() {
               <h2>{pricing.terms.heading}</h2>
               <p>{pricing.terms.text}</p>
             </div>
-            <ol className="terms-steps">
+            <ScrollLine as="ol" className="terms-steps">
               {pricing.terms.steps.map((s, i) => (
                 <li key={s.label}>
                   <span className="terms-pct">50%</span>
@@ -152,7 +179,7 @@ export default function Pricing() {
                   </span>
                 </li>
               ))}
-            </ol>
+            </ScrollLine>
           </Reveal>
 
           <p className="note center" style={{ marginTop: 28 }}>
@@ -160,10 +187,41 @@ export default function Pricing() {
             <Link href="/contact" style={{ color: "var(--accent-2)" }}>get a free quote</Link>.
           </p>
 
+          {/* ---------------- MAINTENANCE (optional) ---------------- */}
+          <div className="maint" id="maintenance">
+            <div className="maint-copy">
+              <span className="eyebrow">{maintenance.eyebrow}</span>
+              <SplitWords parts={maintenance.heading} />
+              <p className="lead">{maintenance.sub}</p>
+              <ul className="maint-features">
+                {maintenance.features.map((f) => (
+                  <li key={f}><Check /> {f}</li>
+                ))}
+              </ul>
+              <p className="note">{maintenance.finePrint}</p>
+            </div>
+            <ScrollGrid className="maint-plans" tilt={9} lift={48}>
+              {maintenance.plans.map((plan) => (
+                <div key={plan.id} className={`maint-card ${plan.featured ? "featured" : ""}`}>
+                  {plan.badge && <span className="badge">{plan.badge}</span>}
+                  <span className="tier">{plan.name}</span>
+                  <div className="amount">
+                    <span className="val">{plan.price}</span>
+                    <span className="per">/ {plan.per}</span>
+                  </div>
+                  <p className="maint-note">{plan.note}</p>
+                  <a href={maintenanceHref(plan)} className={`btn ${plan.featured ? "btn-primary" : "btn-ghost"}`}>
+                    Choose {plan.name.toLowerCase()} <Arrow />
+                  </a>
+                </div>
+              ))}
+            </ScrollGrid>
+          </div>
+
           {/* ---------------- FAQ ---------------- */}
           <div className="pricing-faq">
             <div className="section-head center" style={{ marginInline: "auto" }}>
-              <h2>Questions, answered.</h2>
+              <SplitWords parts={["Questions, answered."]} />
             </div>
             {pricing.faqs.map((f) => (
               <details className="faq-item" key={f.q}>

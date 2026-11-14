@@ -13,8 +13,10 @@ const FADE = 0.7; // seconds of crossfade at the loop seam
  * - The poster still shows until the first copy can play.
  * - Reduced motion: just the poster image.
  * - Optional slow parallax (`range`, % of its own height), like DriftImage.
+ * - Optional `zoom`: starts that much larger and settles to full size as the
+ *   section reaches the middle of the screen (a slow push-out).
  */
-export default function LoopVideo({ src, poster, alt = "", range = 0 }) {
+export default function LoopVideo({ src, poster, alt = "", range = 0, zoom = 0 }) {
   const wrapRef = useRef(null);
   const aRef = useRef(null);
   const bRef = useRef(null);
@@ -60,17 +62,19 @@ export default function LoopVideo({ src, poster, alt = "", range = 0 }) {
 
     // slow parallax on the whole media stack
     let unsub = () => {};
-    if (range) {
+    if (range || zoom) {
       let top = 0, h = 0, last = null;
       unsub = subscribe({
         measure: () => { top = docTop(wrap.parentElement); h = wrap.parentElement.offsetHeight; last = null; },
         update: (y, vh) => {
           if (y + vh < top || y > top + h) return;
           const t = ((y + vh - top) / (vh + h)) * 2 - 1;
-          const v = ((-t * range) / 2).toFixed(2);
+          // zoom eases out while the section travels from the bottom edge to centre
+          const s = zoom ? 1 + zoom * Math.pow(Math.max(0, -t), 1.5) : 1;
+          const v = `translate3d(0, ${((-t * range) / 2).toFixed(2)}%, 0)` + (zoom ? ` scale(${s.toFixed(4)})` : "");
           if (v === last) return;
           last = v;
-          wrap.style.transform = `translate3d(0, ${v}%, 0)`;
+          wrap.style.transform = v;
         },
       });
     }
@@ -82,7 +86,7 @@ export default function LoopVideo({ src, poster, alt = "", range = 0 }) {
       vids.forEach((v) => v.removeEventListener("timeupdate", onTime));
       unsub();
     };
-  }, [src, range]);
+  }, [src, range, zoom]);
 
   return (
     <div className="lv" ref={wrapRef}>

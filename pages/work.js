@@ -4,6 +4,7 @@ import CtaBand from "@/components/CtaBand";
 import WorkCard from "@/components/WorkCard";
 import { site, work } from "@/data/site";
 import PageBanner from "@/components/PageBanner";
+import StackDeck from "@/components/StackDeck";
 
 export default function Work() {
   return (
@@ -27,11 +28,11 @@ export default function Work() {
 
       <section style={{ paddingTop: 0 }}>
         <div className="container">
-          <div className="grid" style={{ gap: 28 }}>
-            {work.map((w, i) => (
-              <WorkCard key={w.title} work={w} delay={i * 60} />
+          <StackDeck className="grid">
+            {work.map((w) => (
+              <WorkCard key={w.title} work={w} wide plain />
             ))}
-          </div>
+          </StackDeck>
         </div>
       </section>
 

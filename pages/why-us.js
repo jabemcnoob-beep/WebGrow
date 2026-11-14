@@ -7,6 +7,9 @@ import SerpClimb from "@/components/SerpClimb";
 import { Arrow } from "@/components/Icon";
 import { site, values, timeline, stats, founderQuote } from "@/data/site";
 import PageBanner from "@/components/PageBanner";
+import ScrollGrid from "@/components/ScrollGrid";
+import ScrollLine from "@/components/ScrollLine";
+import SplitWords from "@/components/SplitWords";
 
 // The three SEO pillars — why WebGrow sites actually rank.
 const PILLARS = [
@@ -68,17 +71,17 @@ export default function WhyUs() {
         <div className="container">
           <div className="section-head">
             <span className="eyebrow">What we believe</span>
-            <h2>Principles we build by.</h2>
+            <SplitWords parts={["Principles we build by."]} />
           </div>
-          <div className="value-grid">
-            {values.map((v, i) => (
-              <Reveal key={v.title} className="card card-glow feature" delay={i * 70}>
+          <ScrollGrid className="value-grid">
+            {values.map((v) => (
+              <div key={v.title} className="card card-glow feature">
                 <div className="ic">{v.icon}</div>
                 <h3>{v.title}</h3>
                 <p>{v.desc}</p>
-              </Reveal>
+              </div>
             ))}
-          </div>
+          </ScrollGrid>
         </div>
       </section>
 
@@ -87,7 +90,7 @@ export default function WhyUs() {
         <div className="container">
           <div className="section-head">
             <span className="eyebrow">SEO, explained simply</span>
-            <h2>Built to put you at the <span className="gradient-text">top of Google</span>.</h2>
+            <SplitWords parts={["Built to put you at the", { accent: "top of Google." }]} />
             <p className="lead">
               When someone needs what you do, they search Google — and they click the
               first result they trust. That's the whole game. {site.name} builds SEO
@@ -138,9 +141,9 @@ export default function WhyUs() {
         <div className="container">
           <div className="section-head">
             <span className="eyebrow">The {site.name} Method</span>
-            <h2>A simple, proven process.</h2>
+            <SplitWords parts={["A simple, proven process."]} />
           </div>
-          <Reveal className="timeline">
+          <ScrollLine as="div" className="timeline">
             {timeline.map((row) => (
               <div className="row" key={row.title}>
                 <div className="yr">{row.yr}</div>
@@ -150,7 +153,7 @@ export default function WhyUs() {
                 </div>
               </div>
             ))}
-          </Reveal>
+          </ScrollLine>
         </div>
       </section>
 

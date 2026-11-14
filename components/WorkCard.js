@@ -3,9 +3,11 @@ import Reveal from "./Reveal";
 // A single case-study card. If `work.url` is set, the title and a
 // "Visit live site" button link out to the real site. `wide` spans the
 // full grid row with the screenshot beside the text (desktop only).
-export default function WorkCard({ work: w, delay = 0, wide = false }) {
+// `plain` skips the fade-in, for parents that animate the card themselves.
+export default function WorkCard({ work: w, delay = 0, wide = false, plain = false }) {
+  const Wrap = plain ? "div" : Reveal;
   return (
-    <Reveal className={`card work-card${wide ? " work-card--wide" : ""}`} delay={delay}>
+    <Wrap className={`card work-card${wide ? " work-card--wide" : ""}`} {...(plain ? {} : { delay })}>
       <div className="thumb" style={w.thumbBg ? { background: w.thumbBg } : undefined}>
         {w.image ? (
           <img
@@ -52,6 +54,6 @@ export default function WorkCard({ work: w, delay = 0, wide = false }) {
           </a>
         )}
       </div>
-    </Reveal>
+    </Wrap>
   );
 }

@@ -3,7 +3,7 @@ import Seo from "@/components/Seo";
 import Reveal from "@/components/Reveal";
 import Magnetic from "@/components/Magnetic";
 import Counter from "@/components/Counter";
-import StudioHero from "@/components/StudioHero";
+import HomeHero from "@/components/HomeHero";
 import DriftImage from "@/components/DriftImage";
 import LoopVideo from "@/components/LoopVideo";
 import DeviceShowcase from "@/components/DeviceShowcase";
@@ -17,14 +17,16 @@ import RiseBand from "@/components/RiseBand";
 import QuoteSection from "@/components/QuoteSection";
 import { Arrow } from "@/components/Icon";
 import { site, stats, founderQuote, marquee } from "@/data/site";
+import ScrollLine from "@/components/ScrollLine";
+import ClipOpen from "@/components/ClipOpen";
 
 export default function Home() {
   return (
     <>
       <Seo path="/" />
 
-      {/* ================= ACT 1 — studio push-in, through the screen ================= */}
-      <StudioHero />
+      {/* ================= ACT 1 — headline + wall of real client sites ================= */}
+      <HomeHero />
 
       {/* ================= results ticker ================= */}
       <Marquee items={marquee} />
@@ -43,12 +45,12 @@ export default function Home() {
               No templates and no page builders. Every {site.name} site is sketched around your
               customers first, then hand-coded so it loads fast and shows up on Google.
             </p>
-            <ul className="ph-list">
-              <li><b>01</b> Strategy — who your customers are and what makes them say yes</li>
-              <li><b>02</b> Design — a look that's unmistakably yours</li>
-              <li><b>03</b> Build — clean, lightning-fast code with SEO built in</li>
-              <li><b>04</b> Launch — domain, Google setup, and support after go-live</li>
-            </ul>
+            <ScrollLine className="ph-steps">
+              <li><b>01</b><span><strong>Strategy</strong> — who your customers are and what makes them say yes</span></li>
+              <li><b>02</b><span><strong>Design</strong> — a look that's unmistakably yours</span></li>
+              <li><b>03</b><span><strong>Build</strong> — clean, lightning-fast code with SEO built in</span></li>
+              <li><b>04</b><span><strong>Launch</strong> — domain transfer, Google setup, and support after go-live</span></li>
+            </ScrollLine>
             <Link href="/services" className="btn btn-ghost">Explore services <Arrow /></Link>
           </Reveal>
         </div>
@@ -89,7 +91,7 @@ export default function Home() {
       </section>
 
       {/* ================= ACT 5 — local studio, Sedona light ================= */}
-      <section className="ph-band" style={{ paddingBlock: 0 }}>
+      <ClipOpen as="section" className="ph-band" style={{ paddingBlock: 0 }}>
         <div className="ph-media">
           <LoopVideo src="/media/sedona-window.mp4" poster="/media/sedona-window.webp" alt="A studio desk with a laptop facing Sedona's red rocks at golden hour" range={12} />
         </div>
@@ -104,7 +106,7 @@ export default function Home() {
             </p>
           </Reveal>
         </div>
-      </section>
+      </ClipOpen>
 
       {/* ================= ACT 6 — services rail ================= */}
       <ServicesRail />
@@ -139,7 +141,7 @@ export default function Home() {
       {/* ================= finale over the prism ================= */}
       <section className="ph-finale">
         <div className="ph-media">
-          <LoopVideo src="/media/prism.mp4" poster="/media/prism.webp" />
+          <LoopVideo src="/media/prism.mp4" poster="/media/prism.webp" zoom={0.22} />
         </div>
         <div className="container">
           <Reveal>

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import Reveal from "./Reveal";
 import { Arrow } from "./Icon";
+import ScrollRise from "./ScrollRise";
 
 export default function CtaBand({
   title = "Ready to grow?",
@@ -13,6 +14,7 @@ export default function CtaBand({
       <div className="container">
         {/* fx-beam draws its rotating border on this wrapper — the band itself
             has overflow:hidden and its own ::before, so it can't host it */}
+        <ScrollRise from={0.88}>
         <div className="fx-beam" style={{ borderRadius: "var(--radius-lg)" }}>
         <Reveal className="cta-band">
           <span className="eyebrow">Let's talk</span>
@@ -28,6 +30,7 @@ export default function CtaBand({
           </div>
         </Reveal>
         </div>
+        </ScrollRise>
       </div>
     </section>
   );
