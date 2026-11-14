@@ -283,8 +283,8 @@ export const pricing = {
       name: "Custom Website",
       price: "$515",
       tagline: "A high-quality, lightning-fast custom website — designed and built personally for your business, all in one.",
-      paymentLink: "https://buy.stripe.com/fZu8wQ7Bh33d94udYQ0oM00",
-      depositLink: "https://buy.stripe.com/aFaeVebRx9rB2G68Ew0oM03",
+      paymentLink: "https://buy.stripe.com/fZu6oIdZF5bl0xY8Ew0oM07",
+      depositLink: "https://buy.stripe.com/8x26oIf3J33d6Wm4og0oM06",
       cta: "Get Started",
       featured: false,
       features: [
@@ -300,8 +300,8 @@ export const pricing = {
       name: "Website + SEO & Launch",
       price: "$1,030",
       tagline: "Everything in the Custom Website, plus full SEO and a hands-on launch so customers actually find you on Google.",
-      paymentLink: "https://buy.stripe.com/fZu9AU08P33d5Si3kc0oM01",
-      depositLink: "https://buy.stripe.com/4gM14o4p51Z9dkK7As0oM04",
+      paymentLink: "https://buy.stripe.com/cNi4gA4p50V52G62g80oM09",
+      depositLink: "https://buy.stripe.com/fZu7sM1cT8nx1C29IA0oM08",
       cta: "Get Started",
       featured: true,
       badge: "Most Popular",
@@ -317,8 +317,8 @@ export const pricing = {
       name: "Custom Build",
       price: "$5,150",
       tagline: "For ambitious projects — e-commerce, booking systems, or something bigger, built around your exact goals.",
-      paymentLink: "https://buy.stripe.com/9B66oIf3J7jt6Wmg6Y0oM02",
-      depositLink: "https://buy.stripe.com/bJe6oI7Bh6fp3Kag6Y0oM05",
+      paymentLink: "https://buy.stripe.com/8x27sM4p533dgwW6wo0oM0b",
+      depositLink: "https://buy.stripe.com/7sYbJ25t90V55Sif2U0oM0a",
       cta: "Get Started",
       featured: false,
       features: [
@@ -361,8 +361,8 @@ export const maintenance = {
   ],
   finePrint: "Bigger additions (new pages or features) are quoted separately. Domain renewals and domain-account issues stay with your domain provider.",
   plans: [
-    { id: "maintenance-monthly", name: "Monthly", price: "$15.50", per: "month", note: "Pay as you go · cancel anytime", link: "" },
-    { id: "maintenance-yearly", name: "Yearly", price: "$103", per: "year", note: "Same plan · save $83 a year", badge: "Save $83", featured: true, link: "" },
+    { id: "maintenance-monthly", name: "Monthly", price: "$15.50", per: "month", note: "Pay as you go · cancel anytime", link: "https://buy.stripe.com/cNi8wQ1cT9rBfsSf2U0oM0c" },
+    { id: "maintenance-yearly", name: "Yearly", price: "$103", per: "year", note: "Same plan · save $83 a year", badge: "Save $83", featured: true, link: "https://buy.stripe.com/3cI00k8Fl5bleoOaME0oM0d" },
   ],
 };
 
