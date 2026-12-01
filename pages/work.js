@@ -5,6 +5,7 @@ import WorkCard from "@/components/WorkCard";
 import { site, work } from "@/data/site";
 import PageBanner from "@/components/PageBanner";
 import StackDeck from "@/components/StackDeck";
+import FeaturedCase from "@/components/FeaturedCase";
 
 export default function Work() {
   return (
@@ -17,19 +18,21 @@ export default function Work() {
             <span className="eyebrow">Selected work</span>
             <h1>Real sites. Real <span className="gradient-text">results</span>.</h1>
             <p className="lead">
-              A look at brands we've helped grow — and the numbers that followed.
-              Every one was custom-designed and hand-coded by {site.name}.
+              A look at businesses I've helped grow, starting with my biggest build yet.
+              Every one was custom-designed and hand-coded by me at {site.name}.
             </p>
           </Reveal>
         </div>
       </section>
+
+      <FeaturedCase full />
 
       <PageBanner src="/media/work.mp4" poster="/media/work.webp" alt="A hand scrolling a local business website on a phone" tag="Built for phones first" focus="74% 50%" />
 
       <section style={{ paddingTop: 0 }}>
         <div className="container">
           <StackDeck className="grid">
-            {work.map((w) => (
+            {work.filter((w) => !w.featured).map((w) => (
               <WorkCard key={w.title} work={w} wide plain />
             ))}
           </StackDeck>

@@ -160,6 +160,15 @@ export const timeline = [
 
 export const work = [
   {
+    title: "Sacred Vortex Holistic Therapies",
+    url: "https://sacredvortexholistic.com",
+    image: "/work-sacred-vortex.webp",
+    mobileImage: "/media/sacred-vortex/mobile.webp",
+    tags: ["Wellness Center · Sedona", "Built from scratch", "Booking, Payments & SEO"],
+    summary: "My biggest build yet: a complete platform for Christopher Chavez's energy-wellness center in the Village of Oak Creek. Cinematic Sedona scroll animations and a real 3D crystal up front; online booking, Stripe checkout, gift cards, a shop and an owner dashboard running the business behind it.",
+    featured: true,
+  },
+  {
     title: "Pasture & Paw",
     url: "https://pasture-paw.com",
     image: "/work-pasture-paw.webp",
@@ -201,6 +210,38 @@ export const work = [
     metrics: [ { num: "5%+", lbl: "Conversion rate" }, { num: "↑", lbl: "Booked stays" } ],
   },
 ];
+
+// The flagship case study, featured on the homepage and the Work page.
+// Everything here is something the live site actually does.
+export const featuredCase = {
+  id: "sacred-vortex",
+  client: "Sacred Vortex Holistic Therapies",
+  owner: "Christopher Chavez",
+  place: "Sedona, Arizona",
+  url: "https://sacredvortexholistic.com",
+  domain: "sacredvortexholistic.com",
+  reel: "/media/sacred-vortex/reel.mp4",
+  poster: "/media/sacred-vortex/reel.webp",
+  mobile: "/media/sacred-vortex/mobile.webp",
+  lead: "A full platform for an energy-wellness center beneath Castle Rock. I moved them off Wix and built everything from scratch: the cinematic Sedona look, a real 3D crystal, and the booking and payment system that runs the business.",
+  highlights: [
+    "Online booking with live availability, buffers between sessions and owner approval",
+    "Stripe checkout for sessions, packages, memberships, gift cards and a shop",
+    "An owner dashboard to approve requests, block out staff time and get phone alerts",
+    "16 SEO landing pages, one for every experience, with old Wix links redirected",
+  ],
+  stats: [
+    { num: "16", label: "Experience pages" },
+    { num: "100", label: "Lighthouse SEO score" },
+    { num: "24/7", label: "Online booking" },
+  ],
+  pillars: [
+    { title: "Booking that runs the business", text: "Real-time availability, 30-minute buffers, request-to-book with approve or decline, staff block-outs, reminder emails and instant phone alerts for the owner." },
+    { title: "Payments, packages & a shop", text: "Stripe checkout for single sessions, multi-hour packages, memberships and gift cards, plus a product shop with pickup or shipping. Clients get accounts that track their package hours." },
+    { title: "Built to be found", text: "A landing page for every experience, structured data, share cards for every page and 301 redirects from the old Wix site, so years of search history carried over." },
+    { title: "Cinematic, not cluttered", text: "Higgsfield scroll-driven video sequences of the red rocks and a real 3D quartz crystal you can spin, all lazy-loaded so the site still opens fast on a phone." },
+  ],
+};
 
 export const reviews = [
   {

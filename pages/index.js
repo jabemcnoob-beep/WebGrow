@@ -19,6 +19,7 @@ import { Arrow } from "@/components/Icon";
 import { site, stats, founderQuote, marquee } from "@/data/site";
 import ScrollLine from "@/components/ScrollLine";
 import ClipOpen from "@/components/ClipOpen";
+import FeaturedCase from "@/components/FeaturedCase";
 
 export default function Home() {
   return (
@@ -30,6 +31,9 @@ export default function Home() {
 
       {/* ================= results ticker ================= */}
       <Marquee items={marquee} />
+
+      {/* ================= flagship project — Sacred Vortex (3D crystal + live reel) ================= */}
+      <FeaturedCase />
 
       {/* ================= ACT 2 — it starts on paper ================= */}
       <section>

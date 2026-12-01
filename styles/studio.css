@@ -506,3 +506,109 @@
 }
 @media (max-width: 860px) { .maint { grid-template-columns: 1fr; } }
 @media (max-width: 430px) { .maint-plans { grid-template-columns: 1fr; } }
+
+/* ============================================================
+   Featured case study — Sacred Vortex (FeaturedCase.js)
+   Dusk band in the client's own palette: deep indigo + red-rock glow.
+   ============================================================ */
+.fc { position: relative; overflow: hidden; isolation: isolate; background: #120f22; }
+.fc-sky {
+  position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background:
+    radial-gradient(60% 55% at 78% 42%, rgba(124, 92, 255, 0.28), transparent 70%),
+    radial-gradient(55% 50% at 85% 95%, rgba(214, 112, 68, 0.38), transparent 70%),
+    radial-gradient(40% 40% at 8% 0%, rgba(255, 31, 143, 0.12), transparent 70%),
+    linear-gradient(180deg, #0d0b19 0%, #17122c 55%, #231428 100%);
+}
+.fc-sky::after { /* faint red-rock ridge along the bottom edge */
+  content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 90px; opacity: 0.55;
+  background: #2b1620;
+  clip-path: polygon(0 100%, 0 62%, 6% 58%, 11% 64%, 17% 48%, 21% 50%, 24% 30%, 27% 32%, 30% 55%, 38% 60%, 46% 52%, 52% 58%, 60% 40%, 63% 22%, 66% 24%, 68% 44%, 75% 50%, 83% 46%, 90% 56%, 100% 50%, 100% 100%);
+}
+.fc-grid { display: grid; grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr); gap: clamp(32px, 5vw, 72px); align-items: center; }
+.fc-title { font-size: clamp(2.4rem, 5vw, 4.2rem); line-height: 1.02; margin: 0 0 0.35em; }
+.fc .lead { color: rgba(255, 255, 255, 0.78); }
+.fc-list { list-style: none; padding: 0; margin: 1.5rem 0 0; display: grid; gap: 12px; }
+.fc-list li { position: relative; padding-left: 30px; color: rgba(255, 255, 255, 0.88); line-height: 1.45; }
+.fc-list li::before {
+  content: ""; position: absolute; left: 2px; top: 0.42em; width: 12px; height: 12px; border-radius: 3px; transform: rotate(45deg);
+  background: linear-gradient(135deg, #ffd29a, #d67044); box-shadow: 0 0 12px rgba(214, 112, 68, 0.7);
+}
+.fc-stats { display: grid; grid-template-columns: repeat(3, auto); justify-content: start; gap: clamp(20px, 4vw, 48px); margin: 2rem 0 0; padding-top: 1.4rem; border-top: 1px solid rgba(255, 255, 255, 0.12); }
+.fc-stats .n { font-family: var(--font-display); font-weight: 800; font-size: clamp(2rem, 3.6vw, 2.8rem); line-height: 1; letter-spacing: -0.04em; background: linear-gradient(135deg, #ffd29a, #ff7a59 45%, #ff1f8f); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.fc-stats .l { font-size: 0.85rem; color: rgba(255, 255, 255, 0.6); margin-top: 6px; }
+.fc-ctas { margin-top: 2rem; gap: 12px; flex-wrap: wrap; }
+
+/* the stage: browser + phone + floating crystal */
+.fc-stage { position: relative; aspect-ratio: 1.12; min-height: 0; }
+.fc-browser {
+  position: absolute; left: 0; top: 6%; width: 88%;
+  border-radius: 16px; overflow: hidden; background: #0b0a12;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 60px 120px -40px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(255, 255, 255, 0.03), 0 30px 90px -30px rgba(124, 92, 255, 0.45);
+  transform-origin: 40% 60%; will-change: transform;
+}
+.fc-bar { display: flex; align-items: center; gap: 7px; height: 34px; padding: 0 14px; background: #1b1828; border-bottom: 1px solid rgba(255, 255, 255, 0.06); }
+.fc-bar i { width: 10px; height: 10px; border-radius: 50%; background: #ff5f57; }
+.fc-bar i:nth-child(2) { background: #febc2e; } .fc-bar i:nth-child(3) { background: #28c840; }
+.fc-bar span { margin: 0 auto; font-size: 0.72rem; color: rgba(255, 255, 255, 0.6); background: rgba(255, 255, 255, 0.06); padding: 4px 14px; border-radius: 999px; transform: translateX(-20px); }
+.fc-screen { position: relative; aspect-ratio: 16 / 9; overflow: hidden; }
+.fc-screen .lv { position: absolute; inset: 0; }
+.fc-screen .lv > img, .fc-screen .lv > video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: opacity 0.7s ease; }
+
+.fc-phone {
+  position: absolute; right: 0; bottom: 4%; width: 27%; aspect-ratio: 9 / 19.3;
+  border-radius: 26px; padding: 7px; background: #0c0b12;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: 0 40px 80px -24px rgba(0, 0, 0, 0.85), 0 0 60px -20px rgba(214, 112, 68, 0.6);
+  will-change: transform;
+}
+.fc-phone::before { content: ""; position: absolute; z-index: 2; top: 13px; left: 50%; width: 32%; height: 14px; margin-left: -16%; border-radius: 10px; background: #0c0b12; }
+.fc-phone-screen { position: relative; width: 100%; height: 100%; border-radius: 20px; overflow: hidden; background: #f7efe6; }
+.fc-phone-screen img { width: 100%; display: block; animation: fc-phone-scroll 22s cubic-bezier(0.65, 0, 0.35, 1) infinite alternate; }
+@keyframes fc-phone-scroll { 0%, 8% { transform: translateY(0); } 92%, 100% { transform: translateY(calc(-100% + 100cqh)); } }
+.fc-phone-screen { container-type: size; }
+
+.fc-crystal {
+  position: absolute; z-index: 3; left: -11%; bottom: -9%; width: 54%; aspect-ratio: 3 / 4;
+  cursor: grab; will-change: transform;
+  filter: drop-shadow(0 30px 40px rgba(0, 0, 0, 0.55));
+}
+.fc-crystal::before { /* glow under the crystal, visible before it loads too */
+  content: ""; position: absolute; inset: 18% 10% 8%; z-index: -1; border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(255, 196, 140, 0.55), rgba(124, 92, 255, 0.25) 55%, transparent);
+  filter: blur(18px); transition: opacity 0.8s ease; opacity: 0.6;
+}
+.fc-crystal.is-ready::before { opacity: 1; }
+.fc-crystal canvas { position: absolute; inset: 0; width: 100% !important; height: 100% !important; opacity: 0; transition: opacity 0.9s ease; }
+.fc-crystal.is-ready canvas { opacity: 1; }
+.fc-crystal:active { cursor: grabbing; }
+.fc-crystal.is-failed { display: none; }
+.fc-hint {
+  position: absolute; z-index: 4; left: 4%; bottom: -10%;
+  font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 0.14em; text-transform: uppercase;
+  color: rgba(255, 210, 154, 0.85); transition: opacity 0.4s ease;
+}
+.fc-stage:has(.fc-crystal.is-touched) .fc-hint { opacity: 0; }
+
+/* full case study (Work page) */
+.fc-pillars { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; margin-top: clamp(56px, 8vw, 96px); }
+.fc-pillar { padding: 26px 24px 28px; border-radius: 20px; background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.09); backdrop-filter: blur(6px); }
+.fc-pillar h3 { font-size: 1.15rem; margin: 0.7rem 0 0.5rem; color: #fff; }
+.fc-pillar p { margin: 0; font-size: 0.93rem; line-height: 1.55; color: rgba(255, 255, 255, 0.7); }
+.fc-num { font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0.2em; color: #ffb27a; }
+
+@media (max-width: 1000px) {
+  .fc-grid { grid-template-columns: 1fr; }
+  .fc-stage { width: min(640px, 100%); margin: 12px auto 40px; }
+  .fc-pillars { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 560px) {
+  .fc-stats { grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .fc-pillars { grid-template-columns: 1fr; }
+  .fc-hint { bottom: -12%; font-size: 0.6rem; }
+  .fc-crystal { width: 52%; left: -6%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fc-phone-screen img { animation: none; }
+}

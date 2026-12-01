@@ -15,11 +15,13 @@ const COLS = [
     { img: "sedona-1", url: "almostsedona.com" },
   ],
   [
+    { img: "vortex-1", url: "sacredvortexholistic.com" },
     { img: "wildfire-1", url: "azwildfiremitigation.com" },
     { img: "clean-2", url: "bestcleanpros.com" },
     { img: "handy-1", url: "thehandyfiremen.com" },
   ],
   [
+    { img: "vortex-2", url: "sacredvortexholistic.com" },
     { img: "clean-1", url: "bestcleanpros.com" },
     { img: "pasture-2", url: "pasture-paw.com" },
     { img: "sedona-2", url: "almostsedona.com" },
