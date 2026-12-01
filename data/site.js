@@ -239,7 +239,7 @@ export const featuredCase = {
     { title: "Booking that runs the business", text: "Real-time availability, 30-minute buffers, request-to-book with approve or decline, staff block-outs, reminder emails and instant phone alerts for the owner." },
     { title: "Payments, packages & a shop", text: "Stripe checkout for single sessions, multi-hour packages, memberships and gift cards, plus a product shop with pickup or shipping. Clients get accounts that track their package hours." },
     { title: "Built to be found", text: "A landing page for every experience, structured data, share cards for every page and 301 redirects from the old Wix site, so years of search history carried over." },
-    { title: "Cinematic, not cluttered", text: "Higgsfield scroll-driven video sequences of the red rocks and a real 3D quartz crystal you can spin, all lazy-loaded so the site still opens fast on a phone." },
+    { title: "Cinematic, not cluttered", text: "Higgsfield scroll-driven video sequences of the red rocks and a real 3D quartz crystal you can spin, all lazy-loaded, so it still scores 99 for speed on Google's mobile PageSpeed test." },
   ],
 };
 
